@@ -1,21 +1,21 @@
 <template>
   <v-app>
-    <v-content class="text-center">
-      <v-btn @click="showVue2">Vue 2 Option API</v-btn>
-      <v-btn @click="showVue3">Vue 3 Composition API</v-btn>
+    <v-main class="text-center">
+      <v-btn @click="showVue2">Options API</v-btn>
+      <v-btn @click="showVue3">Composition API</v-btn>
       <span v-show="vue2">
         <CarouselContainerB />
       </span>
       <span v-show="vue3">
         <CarouselContainer />
       </span>
-    </v-content>
+    </v-main>
   </v-app>
 </template>
 
 <script>
-import CarouselContainer from "./components/CarouselContainer";
-import CarouselContainerB from "./components/CarouselContainerB";
+import CarouselContainer from "./components/CarouselContainer.vue";
+import CarouselContainerB from "./components/CarouselContainerB.vue";
 
 export default {
   name: "App",

@@ -9,7 +9,7 @@
               <h4>{{ item.item }} - £{{item.price}}</h4>
             </span>
             <h2 class="total">Total: £{{orderTotal}}</h2>
-            <v-btn depressed color="success" @click="serverCall">Place order</v-btn>
+            <v-btn variant="flat" color="success" @click="serverCall">Place order</v-btn>
           </v-col>
           <v-col cols="12" md="4">
             <v-img src="https://bit.ly/36H3kIm" height="100%"></v-img>
@@ -29,31 +29,31 @@
             <h1>Customers also bought</h1>
             <v-sheet class="mx-auto" style="width: 100%;">
               <v-slide-group v-model="model" class="pa-4" show-arrows>
-                <v-slide-item
+                <v-slide-group-item
                   v-for="(item, index) in json.carouselData"
                   :key="index"
-                  v-slot:default="{ active, toggle }"
+                  v-slot:default="{ toggle }"
                 >
                   <v-card class="ma-4" height="250" width="200" @click="toggle">
                     <v-list-item>
-                      <v-list-item-content>
+                      <div>
                         <v-list-item-title class="headline">{{ item.name }}</v-list-item-title>
                         <v-list-item-subtitle>£ {{ item.price.formattedValue }}</v-list-item-subtitle>
-                      </v-list-item-content>
+                      </div>
                     </v-list-item>
                     <v-img :src="item.productImageUrl" :alt="item.productImageAltText" contain></v-img>
                     <v-card-actions style="justify-content: center">
                       <v-btn
-                        depressed
+                        variant="flat"
                         color="success"
                         @click="addToOrder(item.name, item.price.formattedValue)"
                       >Add</v-btn>
                     </v-card-actions>
                   </v-card>
-                </v-slide-item>
+                </v-slide-group-item>
               </v-slide-group>
               <v-expand-transition>
-                <v-sheet v-if="model != null" color="grey lighten-4" height="200" tile>
+                <v-sheet v-if="model != null" color="grey-lighten-4" height="200" tile>
                   <v-row class="fill-height" align="start" style="text-align: left">
                     <v-col cols="12" md="6">
                       <h3 class="title">{{ json.carouselData[model].name }}</h3>
@@ -105,6 +105,7 @@ export default {
     serverCall() {
       console.log(`Send to server: ${this.order}`);
       this.order = [];
+      this.orderTotal = 0;
     }
   }
 };

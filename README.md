@@ -1,24 +1,6 @@
 # carousel
 
-## Project setup
-```
-npm install
-```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## Local development
 
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Use Node.js 22.18+ or 24 LTS. Run `npm ci`, then `npm start`. Use `npm run build` for a production build and `npm run preview` to inspect it locally.
